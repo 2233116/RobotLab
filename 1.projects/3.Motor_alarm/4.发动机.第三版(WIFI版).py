@@ -8,20 +8,28 @@ ap.active(True)
 print(ap.ifconfig())
 server.bind(("0.0.0.0",80))
 server.listen(1)
-body = 0
 while True:
+    body = ""
+    received_ok = True
     client,addr = server.accept()
-    data = client.recv(1024)
-    request = data.decode()
-    headers = request.split("\r\n")
+    data_1 = client.recv(1024)
+    request_1 = data_1.decode()
+    headers = request_1.split("\r\n")
     for line in headers:
         if line.startswith("Content-Length:"):
             content_length = int(line.split(":")[1])
             break
-    body = body + request.split("\r\n\r\n")[1]
-    remaining = content_length - len(body)
-    if remaining != 0:
+    body = body + request_1.split("\r\n\r\n")[1]
+    while len(body) < content_length:
+        remaining = content_length - len(body)
         data_2 = client.recv(remaining)
+        if not data_2:
+            received_ok = False
+            break
+        body += data_2.decode()
+    if not received_ok:
+        client.close()
+        continue
     control = json.loads(body)
     forward = control["forward"]
     turn = control["turn"]
@@ -35,6 +43,7 @@ while True:
     )
     client.send(response.encode())
     client.close()
+
 
 
 
