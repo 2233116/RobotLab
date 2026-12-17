@@ -1,0 +1,40 @@
+body{
+    background-color:white;
+    color:black;
+}
+div{
+    display:flex;
+    flex-direction:column;
+}
+.title{
+    align-items:center;
+    color:blue;
+}
+.link{
+    align-items:flex-start;
+    font-size:20px;
+}
+.data{
+    align-items:flex-start;
+}
+.controls{
+    align-items:center;
+    gap:20px;
+}
+button{
+    width:120px;
+    height:50px;
+    padding:10px;
+    border-radius:10px;
+    gap:20px;
+    background-color:blue;
+}
+.turn-controlls{
+    display:flex;
+    flex-direction:row;
+    gap:150px;
+}
+.stop{
+    align-self:center;
+    background-color:red;
+}
