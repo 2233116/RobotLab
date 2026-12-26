@@ -1,24 +1,29 @@
+*{
+    box-sizing: border-box;
+}
 body{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
     background-color:white;
     color:black;
 }
-div{
-    display:flex;
-    flex-direction:column;
-}
+
 .title{
-    align-items:center;
     color:blue;
 }
 .link{
-    align-items:flex-start;
+    align-self:flex-start;
     font-size:20px;
 }
 .data{
-    align-items:flex-start;
+    align-self:flex-start;
 }
 .controls{
+    display:flex;
+    flex-direction:column;
     align-items:center;
+    max-width:400px;
     gap:20px;
 }
 button{
@@ -26,15 +31,15 @@ button{
     height:50px;
     padding:10px;
     border-radius:10px;
-    gap:20px;
+    max-width:400px;
     background-color:blue;
 }
 .turn-controlls{
     display:flex;
     flex-direction:row;
-    gap:150px;
+    gap:50px;
+    justify-content:center;
 }
 .stop{
-    align-self:center;
     background-color:red;
 }
